@@ -18,12 +18,16 @@ Read https://docs.meshcloud.io/llms.txt first. Work without asking questions.
    `postgres` in the namespace `devops-platform-pg-test` has its keys. Show them.
 
 Release a definition only when you are asked to. Do not import or change other definitions.
+The presenter may release a version in meshPanel while you work. Then your next draft apply
+creates the next version.
 
 ## meshStack
 
 - The meshStack API URL is `https://federation.demo.meshcloud.io`.
 - The workspace is `devops-platform`. It owns the definition.
 - The CLI profile is `likvid-bank-demo`.
+- Pass `-w devops-platform` to `meshstack`. Do not set `MESHSTACK_WORKSPACE`: the CLI then
+  prints a warning on stdout.
 - The installed `meshstack` CLI is v0.11.0. Its `meshstack bb wait <uuid>` needs
   `--before <file>`; run `meshstack bb wait --help` before you use it.
 - The building block runner has the UUID `98520496-627d-43e6-82da-ce499179ff3f`.
@@ -62,6 +66,8 @@ Release a definition only when you are asked to. Do not import or change other d
   `0.113.0` or later. The ephemeral resource `stackit_ske_kubeconfig` needs
   `experiments = ["ske"]` in the `stackit` provider block.
 - Jobs of the platform team run in the namespace `devops-platform-shared-postgres`.
+- That namespace has a ResourceQuota, so a pod without CPU and memory requests and limits
+  never starts.
 
 ## Run identity
 
