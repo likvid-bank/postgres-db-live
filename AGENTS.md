@@ -10,6 +10,7 @@ Read https://docs.meshcloud.io/llms.txt first. Work without asking questions.
 1. Write the building block code in `buildingblock/`. Commit and push it.
 2. Write the definition as OpenTofu code in `definition/`, with the resource
    `meshstack_building_block_definition`. Create it as a draft and pin the pushed commit.
+   Write the commit SHA into the definition code.
 3. Give the runs their identity: add the definition's UUID to the input
    `federated_building_block_definitions` of the block "Postgres DB Demo Identity Federation",
    and wait for its run.
