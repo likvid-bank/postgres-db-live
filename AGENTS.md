@@ -48,6 +48,9 @@ Release a definition only when you are asked to. Do not import or change other d
   `modules/stackit/postgres/buildingblock/modules/database` of
   `https://github.com/meshcloud/meshstack-hub`. Use it at the commit
   `865da316ac07c76c5a65b633a07cc53097a8cdc9`.
+- The database and its owner are both named `<workspace>_<project>`, with `-` replaced by `_`.
+- The Secret goes into the tenant's namespace; the input `PLATFORM_TENANT_ID` gives its name.
+- The input `enable_audit` has no effect yet. The code declares it and does nothing with it.
 
 ## SKE cluster
 
