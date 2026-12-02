@@ -6,16 +6,29 @@ data "meshstack_landingzone" "prod" {
   metadata = { name = "ske-namespace-prod" }
 }
 
+data "meshstack_landingzone" "deep_dive_dev" {
+  metadata = { name = "ske-deep-dive-dev" }
+}
+
+data "meshstack_landingzone" "deep_dive_prod" {
+  metadata = { name = "ske-deep-dive-prod" }
+}
+
 resource "meshstack_building_block_definition" "postgres_db" {
   metadata = {
     owned_by_workspace = "devops-platform"
   }
 
   spec = {
-    display_name        = "Postgres DB"
-    description         = "A PostgreSQL database on the shared instance of the landing zone, with its login in a Kubernetes Secret."
-    target_type         = "TENANT_LEVEL"
-    supported_platforms = [data.meshstack_landingzone.dev.ref, data.meshstack_landingzone.prod.ref]
+    display_name = "Postgres DB"
+    description  = "A PostgreSQL database on the shared instance of the landing zone, with its login in a Kubernetes Secret."
+    target_type  = "TENANT_LEVEL"
+    supported_platforms = [
+      data.meshstack_landingzone.dev.ref,
+      data.meshstack_landingzone.prod.ref,
+      data.meshstack_landingzone.deep_dive_dev.ref,
+      data.meshstack_landingzone.deep_dive_prod.ref,
+    ]
   }
 
   version_spec = {
@@ -27,7 +40,7 @@ resource "meshstack_building_block_definition" "postgres_db" {
         terraform_version = "1.12.5"
         repository_url    = "https://github.com/likvid-bank/postgres-db-live.git"
         repository_path   = "buildingblock"
-        ref_name          = "b085b95f94752bca83e6cec5908b43a8a33e91d5"
+        ref_name          = "69d7805718017aafcdbc63147cd965b2111bf566"
       }
     }
 
