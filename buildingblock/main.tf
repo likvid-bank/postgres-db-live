@@ -6,6 +6,8 @@ locals {
   postgres_instance_ids = {
     "ske-namespace-dev"  = "c9b57beb-f726-42cd-8c3a-1047b3ca96d4"
     "ske-namespace-prod" = "b5f0614d-6cff-4682-9778-0deab031d2e0"
+    "ske-deep-dive-dev"  = "c9b57beb-f726-42cd-8c3a-1047b3ca96d4"
+    "ske-deep-dive-prod" = "b5f0614d-6cff-4682-9778-0deab031d2e0"
   }
 
   platform_namespace = "devops-platform-shared-postgres"

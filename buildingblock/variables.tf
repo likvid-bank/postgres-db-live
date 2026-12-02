@@ -22,8 +22,8 @@ variable "landing_zone_identifier" {
   description = "Landing zone of the tenant. It selects the shared PostgreSQL instance."
 
   validation {
-    condition     = contains(["ske-namespace-dev", "ske-namespace-prod"], var.landing_zone_identifier)
-    error_message = "Only the landing zones ske-namespace-dev and ske-namespace-prod are supported."
+    condition     = contains(["ske-namespace-dev", "ske-namespace-prod", "ske-deep-dive-dev", "ske-deep-dive-prod"], var.landing_zone_identifier)
+    error_message = "Only the landing zones ske-namespace-dev, ske-namespace-prod, ske-deep-dive-dev and ske-deep-dive-prod are supported."
   }
 }
 
